@@ -1,0 +1,35 @@
+FOTOS DE PRODUCTOS — ARROBA
+============================
+
+Guardá las fotos en ESTA carpeta (public/productos/) con EXACTAMENTE estos
+nombres. Apenas las pongas, aparecen solas en la web (si falta una, se muestra
+un placeholder de marca; no se rompe nada).
+
+Formato recomendado: .jpg, cuadrada o apaisada, buena luz, < 500 KB.
+
+ARCHIVOS QUE YA ESTÁN ENGANCHADOS EN EL MENÚ
+--------------------------------------------
+  cheeseburger.jpg  -> foto del corte con queso cheddar derretido
+  tucumana.jpg      -> foto del corte de la Tucumana (relleno rojo con huevo)
+  pollo.jpg         -> foto del corte de pollo desmenuzado
+  humita.jpg        -> foto del corte de humita (choclo amarillo)
+  carne-suave.jpg   -> foto del corte de carne suave (la del "NUEVO SABOR")
+  combo.jpg         -> foto linda de varias empanadas / caja / docena
+                       (se usa en TODOS los combos y docenas)
+
+SI QUERÉS AGREGAR MÁS FOTOS (opcional)
+--------------------------------------
+Podés sumar una foto a cualquier sabor usando el nombre del "slug". Ejemplos:
+  vacio-con-provoleta.jpg
+  cordero-patagonico.jpg
+  bondiola-braseada-con-muzza.jpg
+  jamon-y-queso.jpg
+  caprese.jpg
+  verdura.jpg
+(El slug de cada producto está en lib/catalog.ts, campo "slug".)
+
+LOGO
+----
+Si querés que use el logo verde de Arroba en vez del símbolo "@", guardalo como:
+  public/logo.png
+y avisame para engancharlo en el encabezado y el pie.

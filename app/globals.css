@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Arroba — sistema de diseño
+   Verde de marca · estética minimal foto-protagonista (Apple/Fiore)
+   ============================================================ */
+
+@theme {
+  /* Verdes de marca */
+  --color-forest: #1f4d3a; /* green-900 · CTAs, footer, marca */
+  --color-pine: #2e6b4f; /* green-700 · hover, links, focus */
+  --color-basil: #5ca777; /* green-500 · acentos, badges */
+  --color-mist: #e8f0ea; /* green-100 · fondos hover/seleccionado */
+
+  /* Acento "apetito" (uso puntual) */
+  --color-terracotta: #c75b39;
+  --color-amber: #e0a23b;
+
+  /* Neutros */
+  --color-cream: #faf8f4; /* fondo de página */
+  --color-surface: #ffffff; /* tarjetas, paneles */
+  --color-ink: #1a1c1a; /* títulos / texto primario */
+  --color-body: #5b625c; /* texto de cuerpo */
+  --color-hairline: #e4e7e4; /* bordes, divisores */
+  --color-darkbase: #14160f; /* base modo oscuro (futuro) */
+
+  /* Tipografías (variables provistas por next/font en el layout) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Radios */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  /* Easing de marca (Apple-like) */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background-color: var(--color-mist);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hairline) transparent;
+  }
+}
+
+@layer components {
+  /* Contenedor maestro */
+  .container-x {
+    width: 100%;
+    max-width: 80rem; /* ~1280px */
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Marca de agua "@" reutilizable */
+  .arroba-watermark {
+    font-family: var(--font-display);
+    line-height: 1;
+    user-select: none;
+  }
+}
+
+/* Animación de aparición (CSS puro · siempre termina visible) */
+.reveal-anim {
+  animation: arroba-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes arroba-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respetar usuarios con movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-anim {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
